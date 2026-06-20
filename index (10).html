@@ -1,0 +1,746 @@
+<!-- 
+
+Welcome to GDB Online.
+GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
+C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
+Code, Compile, Run and Debug online from anywhere in world.
+
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Biblioteca Escolar Saber Digital</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f1e8;
+        }
+
+        .navbar{
+            background:#2d6a4f !important;
+        }
+
+        .card-header{
+            background:#2d6a4f;
+            color:white;
+        }
+
+        .btn-primary{
+            background:#6f4e37 !important;
+            border:#6f4e37 !important;
+        }
+
+        .btn-primary:hover{
+            background:#5a3d2b !important;
+        }
+
+        .carousel-box{
+            height:250px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+
+        .slide1{
+            background:#2d6a4f;
+        }
+
+        .slide2{
+            background:#40916c;
+        }
+
+        .slide3{
+            background:#6f4e37;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            📚 Biblioteca Saber Digital
+        </a>
+
+    </div>
+
+</nav>
+
+<div id="carouselLibros"
+     class="carousel slide"
+     data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+
+            <div class="carousel-box slide1">
+
+                <div>
+
+                    <h2>📖 Libro recomendado</h2>
+
+                    <p>El Principito</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="carousel-item">
+
+            <div class="carousel-box slide2">
+
+                <div>
+
+                    <h2>🏆 Más prestado</h2>
+
+                    <p>Cien años de soledad</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="carousel-item">
+
+            <div class="carousel-box slide3">
+
+                <div>
+
+                    <h2>🆕 Nuevo ingreso</h2>
+
+                    <p>La sombra del viento</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container mt-4">
+
+    <div class="alert alert-success">
+
+        Bienvenido al sistema de gestión de la biblioteca.
+
+    </div>
+
+    <button
+        class="btn btn-primary mb-3"
+        data-bs-toggle="modal"
+        data-bs-target="#modalLibro">
+
+        ➕ Agregar Libro
+
+    </button>
+
+    <button
+        class="btn btn-success mb-3"
+        data-bs-toggle="tooltip"
+        title="Información de la biblioteca">
+
+        Info
+
+    </button>
+
+    <button
+        class="btn btn-secondary mb-3"
+        data-bs-toggle="popover"
+        data-bs-title="Biblioteca"
+        data-bs-content="Sistema realizado con Bootstrap y JavaScript.">
+
+        Nota
+
+    </button>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <select
+                id="filtroDisponibilidad"
+                class="form-select">
+
+                <option value="todos">
+                    Todos
+                </option>
+
+                <option value="disponible">
+                    Disponibles
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input
+                type="number"
+                id="anioMin"
+                class="form-control"
+                placeholder="Año mínimo">
+
+        </div>
+
+        <div class="col-md-4">
+
+            <input
+                type="number"
+                id="anioMax"
+                class="form-control"
+                placeholder="Año máximo">
+
+        </div>
+
+    </div>
+
+    <div class="row"
+         id="cardsContainer">
+
+    </div>
+
+    <hr>
+
+    <h3>📊 Estadísticas</h3>
+
+    <div id="statsSummary"></div>
+
+    <canvas id="estadisticasChart"></canvas>
+
+</div>
+
+<div class="modal fade"
+     id="modalLibro">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+
+                    Agregar Libro
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="text"
+                    id="titulo"
+                    class="form-control mb-3"
+                    placeholder="Título">
+
+                <input
+                    type="text"
+                    id="autor"
+                    class="form-control mb-3"
+                    placeholder="Autor">
+
+                <input
+                    type="number"
+                    id="anio"
+                    class="form-control"
+                    placeholder="Año">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="agregarLibro()">
+
+                    Guardar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+class Libro {
+
+    #id;
+    #titulo;
+    #autor;
+    #anio;
+    #disponible;
+
+    constructor(id, titulo, autor, anio) {
+
+        this.#id = id;
+        this.#titulo = titulo;
+        this.#autor = autor;
+        this.#anio = anio;
+        this.#disponible = true;
+    }
+
+    getId() {
+        return this.#id;
+    }
+
+    getTitulo() {
+        return this.#titulo;
+    }
+
+    getAutor() {
+        return this.#autor;
+    }
+
+    getAnio() {
+        return this.#anio;
+    }
+
+    isDisponible() {
+        return this.#disponible;
+    }
+}
+
+class Biblioteca {
+
+    #libros = [];
+    #contador = 1;
+
+    constructor() {
+
+        this.agregarLibro(
+            "El Quijote",
+            "Miguel de Cervantes",
+            1605
+        );
+
+        this.agregarLibro(
+            "Cien años de soledad",
+            "Gabriel García Márquez",
+            1967
+        );
+
+        this.agregarLibro(
+            "La sombra del viento",
+            "Carlos Ruiz Zafón",
+            2001
+        );
+
+        this.agregarLibro(
+            "El Principito",
+            "Antoine de Saint-Exupéry",
+            1943
+        );
+    }
+
+    agregarLibro(
+        titulo,
+        autor,
+        anio
+    ) {
+
+        const libro =
+            new Libro(
+                this.#contador++,
+                titulo,
+                autor,
+                anio
+            );
+
+        this.#libros.push(libro);
+    }
+
+    listarLibros() {
+
+        return this.#libros;
+    }
+}
+
+class ControladorBiblioteca {
+
+    constructor() {
+
+        this.biblioteca =
+            new Biblioteca();
+
+        this.renderizarCards();
+        this.generarGrafico();
+        this.eventos();
+    }
+
+    renderizarCards() {
+
+        const container =
+            document.getElementById(
+                "cardsContainer"
+            );
+
+        container.innerHTML = "";
+
+        let libros =
+            this.biblioteca.listarLibros();
+
+        const anioMin =
+            document.getElementById(
+                "anioMin"
+            ).value;
+
+        const anioMax =
+            document.getElementById(
+                "anioMax"
+            ).value;
+
+        if (anioMin) {
+
+            libros =
+                libros.filter(
+                    libro =>
+                        libro.getAnio() >=
+                        parseInt(anioMin)
+                );
+        }
+
+        if (anioMax) {
+
+            libros =
+                libros.filter(
+                    libro =>
+                        libro.getAnio() <=
+                        parseInt(anioMax)
+                );
+        }
+
+        libros.forEach(libro => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "col-12 col-md-6 col-lg-4 mb-4";
+
+            card.innerHTML = `
+
+            <div class="card shadow h-100">
+
+                <div class="card-header">
+
+                    <h5>
+                        📖 ${libro.getTitulo()}
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Autor:</strong>
+                        ${libro.getAutor()}
+                    </p>
+
+                    <p>
+                        <strong>Año:</strong>
+                        ${libro.getAnio()}
+                    </p>
+
+                    <span class="badge bg-success">
+                        Disponible
+                    </span>
+
+                </div>
+
+            </div>
+            `;
+
+            container.appendChild(card);
+
+        });
+    }
+
+    generarGrafico() {
+
+        const libros =
+            this.biblioteca.listarLibros();
+
+        document.getElementById(
+            "statsSummary"
+        ).innerHTML = `
+
+        <div class="row text-center mb-3">
+
+            <div class="col-md-4">
+
+                <div class="card bg-success text-white">
+
+                    <div class="card-body">
+
+                        <h3>
+                            ${libros.length}
+                        </h3>
+
+                        <p>
+                            Total Libros
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-info text-white">
+
+                    <div class="card-body">
+
+                        <h3>
+                            ${libros.length}
+                        </h3>
+
+                        <p>
+                            Disponibles
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-warning text-dark">
+
+                    <div class="card-body">
+
+                        <h3>
+                            0
+                        </h3>
+
+                        <p>
+                            Prestados
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+
+        const ctx =
+            document.getElementById(
+                "estadisticasChart"
+            );
+
+        new Chart(ctx, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Disponibles",
+                    "Prestados"
+                ],
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Cantidad",
+
+                        data: [
+                            libros.length,
+                            0
+                        ]
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true
+
+            }
+
+        });
+    }
+
+    agregarLibroFormulario(
+        titulo,
+        autor,
+        anio
+    ) {
+
+        if (
+            !titulo ||
+            !autor ||
+            !anio
+        ) {
+
+            alert(
+                "Complete todos los campos"
+            );
+
+            return;
+        }
+
+        this.biblioteca.agregarLibro(
+            titulo,
+            autor,
+            parseInt(anio)
+        );
+
+        this.renderizarCards();
+    }
+
+    eventos() {
+
+        document
+            .getElementById(
+                "anioMin"
+            )
+            .addEventListener(
+                "input",
+                () =>
+                    this.renderizarCards()
+            );
+
+        document
+            .getElementById(
+                "anioMax"
+            )
+            .addEventListener(
+                "input",
+                () =>
+                    this.renderizarCards()
+            );
+
+        const tooltipList =
+            document.querySelectorAll(
+                '[data-bs-toggle="tooltip"]'
+            );
+
+        tooltipList.forEach(
+            elemento =>
+                new bootstrap.Tooltip(
+                    elemento
+                )
+        );
+
+        const popoverList =
+            document.querySelectorAll(
+                '[data-bs-toggle="popover"]'
+            );
+
+        popoverList.forEach(
+            elemento =>
+                new bootstrap.Popover(
+                    elemento
+                )
+        );
+
+        window.agregarLibro =
+            () => {
+
+                const titulo =
+                    document.getElementById(
+                        "titulo"
+                    ).value;
+
+                const autor =
+                    document.getElementById(
+                        "autor"
+                    ).value;
+
+                const anio =
+                    document.getElementById(
+                        "anio"
+                    ).value;
+
+                this.agregarLibroFormulario(
+                    titulo,
+                    autor,
+                    anio
+                );
+
+                bootstrap.Modal
+                    .getInstance(
+                        document.getElementById(
+                            "modalLibro"
+                        )
+                    )
+                    .hide();
+            };
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        new ControladorBiblioteca();
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
